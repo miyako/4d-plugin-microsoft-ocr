@@ -546,7 +546,7 @@ class NativeConfigurationTests(unittest.TestCase):
         self.assertIn("tag: ${{ steps.set.outputs.tag }}", WORKFLOW)
         self.assertIn("version: ${{ steps.set.outputs.version }}", WORKFLOW)
         self.assertIn("needs: version", WORKFLOW)
-        self.assertIn("needs: [version, build-windows]", WORKFLOW)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", WORKFLOW)
         self.assertNotIn("softprops/", WORKFLOW)
         self.assertNotIn("continue-on-error", WORKFLOW)
         ordered = ("build macOS plugin (universal)", "verify universal binary",
@@ -607,8 +607,8 @@ class NativeConfigurationTests(unittest.TestCase):
         })
         self.assertIn("runs-on: windows-latest", WORKFLOW)
         self.assertIn("runs-on: macos-latest", WORKFLOW)
-        self.assertEqual(WORKFLOW.count("name: windows-binaries"), 2)
-        self.assertIn("path: winbuild", WORKFLOW)
+        self.assertEqual(WORKFLOW.count("name: download signed windows binary"), 2)
+        self.assertIn("mkdir -p winbuild", WORKFLOW)
         self.assertIn("if-no-files-found: error", WORKFLOW)
         self.assertIn("path: ${{ env.BASE_DIR }}/Plugins/${{ env.PRODUCT_NAME }}.bundle/"
                       "Contents/Windows64/${{ env.PRODUCT_NAME }}.4DX", WORKFLOW)
